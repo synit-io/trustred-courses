@@ -6,7 +6,7 @@
     "jsr:@deno-library/progress@^1.5.1": "1.5.1",
     "jsr:@deno/cache-dir@0.22.2": "0.22.2",
     "jsr:@deno/graph@0.86": "0.86.9",
-    "jsr:@hono/hono@^4.13.20": "4.13.20",
+    "jsr:@hono/hono@^4.13.23": "4.13.23",
     "jsr:@std/assert@^1.0.19": "1.0.19",
     "jsr:@std/async@1": "1.5.0",
     "jsr:@std/bytes@^1.0.2": "1.0.6",
@@ -62,8 +62,8 @@
     "@deno/graph@0.86.9": {
       "integrity": "c4f353a695bcc5246c099602977dabc6534eacea9999a35a8cb24e807192e6a1"
     },
-    "@hono/hono@4.13.20": {
-      "integrity": "1c118447d973717be6c36228821a91c1f09350c624ed67e6f9aafaefb64bc207"
+    "@hono/hono@4.13.23": {
+      "integrity": "07b50af9a099d01bb8703d1f8c39793ab80952199d5b7c4477e95580efe2eb14"
     },
     "@std/assert@1.0.19": {
       "integrity": "eaada96ee120cb980bc47e040f82814d786fe8162ecc53c91d8df60b8755991e",
@@ -501,7 +501,7 @@
   },
   "workspace": {
     "dependencies": [
-      "jsr:@hono/hono@^4.13.20",
+      "jsr:@hono/hono@^4.13.23",
       "jsr:@std/assert@^1.0.19",
       "jsr:@synitio/kv-magic-link-auth@0.4.0",
       "npm:nodemailer@10.6.1",
