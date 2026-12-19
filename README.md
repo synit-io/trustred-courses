@@ -1,5 +1,63 @@
 # TrustRed Courses
 
+> [!WARNING]
+> **Standalone TrustRed Courses is deprecated.** Course management is moving to
+> [TrustRed CMS](https://github.com/synit-io/trustred-cms). Standalone development
+> and support end when you switch to the CMS. For new installations, choose a CMS
+> release that includes Courses. Existing installations require a one-time
+> [offline migration](#migrate-to-trustred-cms).
+
+## Migrate to TrustRed CMS
+
+This is a breaking change for self-hosted installations. Before scheduling
+downtime, check that your standalone checkout contains the export tools and
+your CMS release includes `docs/COURSES_MIGRATION.md`. Follow **Offline export
+for TrustRed CMS** in the [self-hosting guide](./docs/SELF_HOSTING.md) and
+**Offline course transfer** in the CMS release’s `docs/DEPLOYMENT.md`. If
+either guide or its tools are missing, keep your current installation running.
+
+1. **Rehearse on isolated copies.** Back up the entire standalone data directory
+   and the CMS database and media. Test restoration. Review staff accounts and
+   course permissions. Keep outgoing email and payment processing off during
+   rehearsal.
+2. **Freeze the standalone service.** Pause new registrations, staff changes
+   and checkout. Resolve open PayPal orders and outstanding deliveries on the
+   original host. Stop all writers and scheduled jobs before the final backup.
+3. **Transfer and verify.** Export the closed KV database with
+   `deno task migration:export` and check it with `deno task migration:verify`.
+   Keep the CMS web service and worker stopped. Run `npm run courses:import`
+   as a dry run with the inputs specified in the guide. Review the results
+   before applying with `--apply`. Run `npm run courses:verify` and reconcile
+   registrations, waiting lists, payment totals and queued messages.
+4. **Switch to the CMS.** Update website links, monitoring and PayPal callback
+   settings. Never forward old callbacks to the CMS. Staff sign in at
+   `/manage/login` and work at `/manage/courses`. Old sessions, magic links and
+   participant confirmation links expire at cutover. Issue fresh confirmation
+   links for eligible registrations.
+5. **Resume service.** Check the catalogue, staff access and worker health
+   before reopening registration. Keep the standalone service stopped and
+   retain the backups for recovery.
+
+### Replace iframe embeds
+
+The CMS does not support standalone iframe embedding or automatic frame resizing.
+
+- **On a CMS page**, add the **Kursliste** course block in the page editor.
+  Choose upcoming courses or select them manually, set the display limit and
+  preview the page before publishing.
+- **On another website**, replace the iframe and its resize script with a
+  direct link to the CMS. Use `/kurse` for the catalogue, `/kurse/<slug>` for
+  course details or `/kurse/<slug>/anmeldung` for registration. Use the CMS
+  domain and the published course slug. Old standalone URLs do not redirect.
+
+## Standalone reference
+
+The following information describes the legacy application for operators
+maintaining an existing installation during migration.
+
+<details>
+<summary>Standalone features, screenshots and technical documentation</summary>
+
 **Self-hostable course registration and approval software for fire departments,
 public-safety organizations, aid organizations, municipalities, nonprofits, and
 other noncommercial course providers.**
@@ -450,30 +508,6 @@ for different organizations.
 
 ---
 
-# Use it standalone or embed it
-
-TrustRed Courses can be used as a standalone course website or embedded into an
-existing website.
-
-Iframe embedding is supported.
-
-When embedded, the interface automatically switches to a more compact layout.
-
-The application can also emit resize events to the parent website so the iframe
-can dynamically adapt to its content.
-
-This makes TrustRed Courses useful alongside:
-
-- an existing organizational website
-- another CMS
-- TrustRed CMS
-- municipal portals
-- association websites
-
-without requiring the complete website to be migrated.
-
----
-
 # At a glance
 
 |                                  |                                                |
@@ -493,68 +527,7 @@ without requiring the complete website to be migrated.
 | **Role-based access**            | Yes                                            |
 | **Embedding**                    | Iframe                                         |
 | **Self-hosting**                 | Deno or Docker                                 |
-| **Managed deployment**           | Available through synit.io                     |
 | **License**                      | PolyForm Noncommercial 1.0.0                   |
-
----
-
-# Self-host it or let us operate it
-
-TrustRed Courses supports different deployment models depending on your
-organization's requirements.
-
-## 🐳 Self-hosted
-
-Organizations can operate TrustRed Courses themselves.
-
-This is a good fit when you:
-
-- already operate your own infrastructure
-- want control over your application and data
-- have existing backup processes
-- prefer container-based deployments
-- have specific infrastructure or privacy requirements
-
-TrustRed Courses can run directly using Deno or inside Docker.
-
-See:
-
-[Self-hosting deployment guide](./docs/SELF_HOSTING.md)
-
----
-
-## 🧪 Demo instance
-
-Run a public demo with `DEMO_MODE=true`: outgoing e-mail is hard-disabled,
-payments are simulated, a demo banner is shown, deletions are refused, the demo
-dataset is seeded on first boot and wiped plus re-seeded on a schedule.
-`deno task seed:demo` adds more sample courses, registrations and history at any
-time.
-
-See [DEVELOPMENT.md](./docs/DEVELOPMENT.md#demo-mode).
-
----
-
-## ☁️ Managed TrustRed
-
-Organizations that do not want to operate the infrastructure themselves can use
-the managed TrustRed offering from
-[synit.io](https://www.synit.io/products/trustred).
-
-Managed operation can cover areas such as:
-
-- deployment
-- hosting
-- updates
-- backups
-- technical operation
-- support
-- commercial licensing where required
-
-This allows the organization to focus on course administration rather than
-application operations.
-
-➡️ **[Learn more about TrustRed](https://www.synit.io/products/trustred)**
 
 ---
 
@@ -603,6 +576,8 @@ Implementation and operation details live in dedicated guides:
 
 ---
 
+</details>
+
 # License
 
 Software Copyright © 2026 [synit.io](https://www.synit.io/).
@@ -629,39 +604,3 @@ If you are unsure whether your intended deployment qualifies as noncommercial
 use, contact:
 
 **[synit.io / TrustRed](https://www.synit.io/products/trustred)**
-
----
-
-# Maintainer & managed service
-
-TrustRed Courses is developed and maintained by:
-
-### [synit.io](https://www.synit.io/products/trustred)
-
-synit.io provides:
-
-- TrustRed development and maintenance
-- managed hosting
-- deployment assistance
-- updates
-- backups
-- technical support
-- commercial licensing
-
-Product information and managed service:
-
-**https://www.synit.io/products/trustred**
-
----
-
-# ❤️ Built for people who organize training
-
-Training administration should not require a collection of spreadsheets, shared
-mailboxes, manually maintained participant lists, and disconnected forms.
-
-TrustRed Courses aims to provide one straightforward workflow for:
-
-**courses, registrations, approvals, waiting lists, communication, reminders,
-and reporting.**
-
-Built from experience in the volunteer fire service.
